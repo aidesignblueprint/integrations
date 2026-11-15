@@ -1,8 +1,8 @@
 # AI Design Blueprint
 
-- Generated at: 2026-10-30T12:50:10Z
-- Source commit: 9baa66ddb1551b78c996adfc59fc58a0692aaecb
-- Content version: 9baa66ddb155
+- Generated at: 2026-11-15T13:16:16Z
+- Source commit: 4cebd5626d5255012e814a836ba3411a18059b80
+- Content version: 4cebd5626d52
 
 ## Summary
 
@@ -389,7 +389,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from tools import SearchAgent def main(): Run interactive terminal agent. agent = SearchAgent() print("=" * 70) print("Research Assistant for Dutch Government Organizations") print("=" * 70) print("\nType 'quit' or 'exit' to end the conversation.") print("Type 'reset' to clear co
 
-### Agent
+### Web: Agent
 
 - Slug: `context-web-tools-agent`
 - Difficulty: intermediate
@@ -407,7 +407,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from docling.document_converter import DocumentConverter converter = DocumentConverter() def get_web_page(url: str) -> str: Fetch and convert a web page to markdown. page_content = converter.convert(url) return page_content.document.export_to_markdown() def get_tool_definition():
 
-### Models
+### Web: Models
 
 - Slug: `context-web-tools-models`
 - Difficulty: intermediate
@@ -443,7 +443,7 @@ Implications:
 - Last updated: 2026-03-21T10:51:24Z
 - Summary: This notebook shows how to turn a small Python function into a shareable interface with Gradio or Streamlit. It focuses on one clear input -> processing -> output flow so the app wrapper stays explicit and easy to review.
 
-### Quickstart
+### Getting Started: Quickstart
 
 - Slug: `frameworks-pydantic-ai-2-getting-started-quickstart`
 - Difficulty: beginner
@@ -452,7 +452,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from typing import Literal from pydantic_ai import Agent from pydantic_ai.models.openai import OpenAIChatModel from pydantic import BaseModel import nest_asyncio nest_asyncio.apply() # Needed to run interactive python # ------------------------------------------------------------
 
-### Agents
+### Core Concepts: Agents
 
 - Slug: `frameworks-pydantic-ai-3-core-concepts-1-agents`
 - Difficulty: intermediate
@@ -461,7 +461,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from datetime import date import json import nest_asyncio from pydantic_ai import Agent nest_asyncio.apply() # -------------------------------------------------------------- # Static instructions - defined at agent creation # ------------------------------------------------------
 
-### Dependencies
+### Core Concepts: Dependencies
 
 - Slug: `frameworks-pydantic-ai-3-core-concepts-2-dependencies`
 - Difficulty: intermediate
@@ -470,7 +470,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from datetime import date import json from typing import Literal import nest_asyncio from pydantic import BaseModel from pydantic_ai import Agent, RunContext nest_asyncio.apply() # -------------------------------------------------------------- # Without dependencies - limited con
 
-### Tools
+### Core Concepts: Tools
 
 - Slug: `frameworks-pydantic-ai-3-core-concepts-3-tools`
 - Difficulty: intermediate
@@ -479,7 +479,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import json import nest_asyncio from pydantic import BaseModel from pydantic_ai import Agent, RunContext from youtube_transcript_api import YouTubeTranscriptApi from utils.youtube import extract_video_id nest_asyncio.apply() class Transcript(BaseModel): video_id: str language: st
 
-### Output
+### Core Concepts: Output
 
 - Slug: `frameworks-pydantic-ai-3-core-concepts-4-output`
 - Difficulty: intermediate
@@ -488,7 +488,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import nest_asyncio from pydantic import BaseModel from pydantic_ai import Agent, RunContext, ModelResponse nest_asyncio.apply() # -------------------------------------------------------------- # Basic output # -------------------------------------------------------------- class 
 
-### Messages
+### Core Concepts: Messages
 
 - Slug: `frameworks-pydantic-ai-3-core-concepts-5-messages`
 - Difficulty: intermediate
@@ -497,7 +497,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import json import nest_asyncio from pydantic_ai import Agent, ModelMessage nest_asyncio.apply() # -------------------------------------------------------------- # Accessing messages from results # -------------------------------------------------------------- agent = Agent("open
 
-### Direct
+### Core Concepts: Direct
 
 - Slug: `frameworks-pydantic-ai-3-core-concepts-6-direct`
 - Difficulty: intermediate
@@ -524,7 +524,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import nest_asyncio from dataclasses import dataclass from typing import Union from pydantic import BaseModel from rich.console import Console from rich.panel import Panel from rich.prompt import Confirm from pydantic_ai import Agent, RunContext, ToolDenied from pydantic_ai.messa
 
-### Extraction
+### Docling: Extraction
 
 - Slug: `knowledge-docling-1-extraction`
 - Difficulty: intermediate
@@ -533,7 +533,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from docling.document_converter import DocumentConverter from utils.sitemap import get_sitemap_urls converter = DocumentConverter() # -------------------------------------------------------------- # Basic PDF extraction # ----------------------------------------------------------
 
-### Chunking
+### Docling: Chunking
 
 - Slug: `knowledge-docling-2-chunking`
 - Difficulty: intermediate
@@ -542,7 +542,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from docling.chunking import HybridChunker from docling.document_converter import DocumentConverter from dotenv import load_dotenv from openai import OpenAI from utils.tokenizer import OpenAITokenizerWrapper load_dotenv() # Initialize OpenAI client (make sure you have OPENAI_API_
 
-### Embedding
+### Docling: Embedding
 
 - Slug: `knowledge-docling-3-embedding`
 - Difficulty: intermediate
@@ -551,7 +551,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from typing import List import lancedb from docling.chunking import HybridChunker from docling.document_converter import DocumentConverter from dotenv import load_dotenv from lancedb.embeddings import get_registry from lancedb.pydantic import LanceModel, Vector from openai import
 
-### Search
+### Docling: Search
 
 - Slug: `knowledge-docling-4-search`
 - Difficulty: intermediate
@@ -560,7 +560,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import lancedb # -------------------------------------------------------------- # Connect to the database # -------------------------------------------------------------- uri = "data/lancedb" db = lancedb.connect(uri) # ------------------------------------------------------------
 
-### Chat
+### Docling: Chat
 
 - Slug: `knowledge-docling-5-chat`
 - Difficulty: intermediate
@@ -578,7 +578,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from mem0 import MemoryClient from dotenv import load_dotenv import os load_dotenv(".env") # -------------------------------------------------------------- # Initialize Mem0 client (Cloud) # -------------------------------------------------------------- client = MemoryClient(api_
 
-### Mem0 Oss Quickstart
+### Mem0 OSS Quickstart
 
 - Slug: `knowledge-mem0-02-mem0-oss-quickstart`
 - Difficulty: beginner
@@ -596,7 +596,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from mem0 import MemoryClient from email.parser import Parser from dotenv import load_dotenv load_dotenv("../.env") # Initialize Mem0 client client = MemoryClient() class EmailProcessor: def __init__(self): Initialize the Email Processor with Mem0 memory client self.client = clie
 
-### Config
+### OSS: Config
 
 - Slug: `knowledge-mem0-oss-config`
 - Difficulty: intermediate
@@ -623,7 +623,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from openai import OpenAI from mem0 import Memory from dotenv import load_dotenv load_dotenv("../.env") class CustomerSupportAIAgent: def __init__(self): Initialize the CustomerSupportAIAgent with memory configuration and OpenAI client. # ! Make sure qdrant is running (see docker
 
-### Client Sse
+### Client SSE
 
 - Slug: `mcp-crash-course-3-simple-server-setup-client-sse`
 - Difficulty: advanced
@@ -641,7 +641,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import asyncio import nest_asyncio from mcp import ClientSession, StdioServerParameters from mcp.client.stdio import stdio_client nest_asyncio.apply() # Needed to run interactive python async def main(): # Define server parameters server_params = StdioServerParameters( command="p
 
-### Client Streamable Http
+### Client Streamable HTTP
 
 - Slug: `mcp-crash-course-3-simple-server-setup-client-streamable-http`
 - Difficulty: advanced
@@ -650,7 +650,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import asyncio import nest_asyncio from mcp import ClientSession from mcp.client.streamable_http import streamablehttp_client nest_asyncio.apply() # Needed to run interactive python Make sure: 1. The server is running before running this script. 2. The server is configured to use
 
-### Server
+### Simple Server Setup: Server
 
 - Slug: `mcp-crash-course-3-simple-server-setup-server`
 - Difficulty: advanced
@@ -668,7 +668,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import asyncio import json from contextlib import AsyncExitStack from typing import Any, Dict, List import nest_asyncio from dotenv import load_dotenv from mcp import ClientSession, StdioServerParameters from mcp.client.stdio import stdio_client from openai import AsyncOpenAI # A
 
-### Client
+### OpenAI Integration: Client
 
 - Slug: `mcp-crash-course-4-openai-integration-client`
 - Difficulty: advanced
@@ -677,7 +677,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import asyncio import json from contextlib import AsyncExitStack from typing import Any, Dict, List, Optional import nest_asyncio from dotenv import load_dotenv from mcp import ClientSession, StdioServerParameters from mcp.client.stdio import stdio_client from openai import Async
 
-### Server
+### OpenAI Integration: Server
 
 - Slug: `mcp-crash-course-4-openai-integration-server`
 - Difficulty: advanced
@@ -695,7 +695,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import json import openai from dotenv import load_dotenv from tools import add load_dotenv("../.env") This is a simple example to demonstrate that MCP simply enables a new way to call functions. # Define tools for the model tools = [ { "type": "function", "function": { "name": "a
 
-### Tools
+### MCP vs Function Calling: Tools
 
 - Slug: `mcp-crash-course-5-mcp-vs-function-calling-tools`
 - Difficulty: advanced
@@ -704,7 +704,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: def add(a: int, b: int) -> int: Add two numbers together return a + b
 
-### Client
+### Run with Docker: Client
 
 - Slug: `mcp-crash-course-6-run-with-docker-client`
 - Difficulty: advanced
@@ -713,7 +713,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import asyncio import nest_asyncio from mcp import ClientSession from mcp.client.sse import sse_client nest_asyncio.apply() # Needed to run interactive python Make sure: 1. The server is running before running this script. 2. The server is configured to use SSE transport. 3. The 
 
-### Server
+### Run with Docker: Server
 
 - Slug: `mcp-crash-course-6-run-with-docker-server`
 - Difficulty: advanced
@@ -722,7 +722,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from mcp.server.fastmcp import FastMCP from dotenv import load_dotenv load_dotenv("../.env") # Create an MCP server mcp = FastMCP( name="Calculator", host="0.0.0.0", # only used for SSE transport port=8050, # only used for SSE transport (set this to any port) ) # Add a simple cal
 
-### Server
+### YouTube: Server
 
 - Slug: `mcp-servers-youtube-server`
 - Difficulty: advanced
@@ -731,7 +731,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: 
 
-### Service
+### YouTube: Service
 
 - Slug: `mcp-servers-youtube-src-service`
 - Difficulty: advanced
@@ -740,7 +740,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import os from requests import Session from youtube_transcript_api import YouTubeTranscriptApi from youtube_transcript_api.formatters import ( TextFormatter, ) from youtube_transcript_api.proxies import WebshareProxyConfig from .utils import extract_video_id class YouTubeTranscri
 
-### Test
+### YouTube: Test
 
 - Slug: `mcp-servers-youtube-test`
 - Difficulty: advanced
@@ -749,7 +749,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from server import get_transcript t = get_transcript(") print(t)
 
-### Introduction
+### OpenAI: Introduction
 
 - Slug: `models-openai-01-introduction-01-introduction`
 - Difficulty: beginner
@@ -767,7 +767,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from openai import OpenAI # The OpenAI class will automatically use the OPENAI_API_KEY environment variable client = OpenAI()
 
-### Streaming
+### Introduction: Streaming
 
 - Slug: `models-openai-01-introduction-03-streaming`
 - Difficulty: beginner
@@ -776,7 +776,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from openai import OpenAI client = OpenAI() stream = client.chat.completions.create( model="gpt-4", messages=[{"role": "user", "content": "Say this is a test"}], stream=True, ) for chunk in stream: if chunk.choices[0].delta.content is not None: print(chunk.choices[0].delta.conten
 
-### Introduction
+### Structured Output: Introduction
 
 - Slug: `models-openai-04-structured-output-01-introduction`
 - Difficulty: beginner
@@ -785,7 +785,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from openai import OpenAI import json client = OpenAI() def send_reply(message: str): print(f"Sending reply: {message}") # -------------------------------------------------------------- # Unstructured output example # --------------------------------------------------------------
 
-### Json Mode
+### JSON Mode
 
 - Slug: `models-openai-04-structured-output-02-json-mode`
 - Difficulty: intermediate
@@ -812,7 +812,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from enum import Enum import json import requests from bs4 import BeautifulSoup from openai import OpenAI from pydantic import BaseModel, Field client = OpenAI() MODEL = "gpt-4o-2024-08-06" query = Hi, I'm having trouble with my recent order. I received the wrong item and need to
 
-### Instructor
+### Structured Output: Instructor
 
 - Slug: `models-openai-04-structured-output-instructor-01-instructor`
 - Difficulty: intermediate
@@ -848,7 +848,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import instructor from pydantic import BaseModel, Field from openai import OpenAI from enum import Enum # -------------------------------------------------------------- # Ticket System Example with Structured Output # --------------------------------------------------------------
 
-### Introduction
+### Responses: Introduction
 
 - Slug: `models-openai-05-responses-01-introduction`
 - Difficulty: beginner
@@ -911,7 +911,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import requests from io import BytesIO from openai import OpenAI import textwrap client = OpenAI() # -------------------------------------------------------------- # Upload a file # -------------------------------------------------------------- def create_file(client, file_path):
 
-### Reasoning
+### Responses: Reasoning
 
 - Slug: `models-openai-05-responses-08-reasoning`
 - Difficulty: intermediate
@@ -920,7 +920,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from openai import OpenAI client = OpenAI() prompt = Write a bash script that takes a matrix represented as a string with format '[1,2],[3,4],[5,6]' and prints the transpose in the same format. response = client.responses.create( model="o3-mini", reasoning={"effort": "medium"}, i
 
-### Introduction
+### Agents: Introduction
 
 - Slug: `models-openai-06-agents-01-introduction`
 - Difficulty: beginner
@@ -929,7 +929,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from agents import Agent, Runner import nest_asyncio nest_asyncio.apply() agent = Agent(name="Assistant", instructions="You are a helpful assistant") result = Runner.run_sync(agent, "Write a haiku about recursion in programming.") print(result.final_output)
 
-### Handoffs
+### Agents: Handoffs
 
 - Slug: `models-openai-06-agents-02-handoffs`
 - Difficulty: intermediate
@@ -938,7 +938,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from agents import Agent, Runner import asyncio import nest_asyncio nest_asyncio.apply() tech_support_agent = Agent( name="Tech Support Agent", instructions="You handle technical issues with our product. Be concise and helpful.", ) billing_agent = Agent( name="Billing Agent", ins
 
-### Gpt Oss
+### GPT OSS
 
 - Slug: `models-openai-07-gpt-oss-gpt-oss`
 - Difficulty: intermediate
@@ -956,7 +956,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import sys import time from openai import OpenAI openai = OpenAI() # -------------------------------------------------------------- # Create a new video # -------------------------------------------------------------- # Takes about 2 minutes video = openai.videos.create( model="s
 
-### References
+### Video: References
 
 - Slug: `models-openai-08-video-2-references`
 - Difficulty: intermediate
@@ -1028,7 +1028,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: Human-in-the-Loop: Tool Call Approval
 
-### Basic
+### Introduction: Basic
 
 - Slug: `workflows-1-introduction-1-basic`
 - Difficulty: beginner
@@ -1037,7 +1037,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import os from openai import OpenAI client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) completion = client.chat.completions.create( model="gpt-4o", messages=[ {"role": "system", "content": "You're a helpful assistant."}, { "role": "user", "content": "Write a limerick about the 
 
-### Structured
+### Introduction: Structured
 
 - Slug: `workflows-1-introduction-2-structured`
 - Difficulty: beginner
@@ -1046,7 +1046,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import os from openai import OpenAI from pydantic import BaseModel client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) # -------------------------------------------------------------- # Step 1: Define the response format in a Pydantic model # ------------------------------------
 
-### Tools
+### Introduction: Tools
 
 - Slug: `workflows-1-introduction-3-tools`
 - Difficulty: beginner
@@ -1055,7 +1055,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import json import os import requests from openai import OpenAI from pydantic import BaseModel, Field client = OpenAI(api_key=os.getenv("OPENAI_API_KEY")) docs: # -------------------------------------------------------------- # Define the tool (function) that we want to call # --
 
-### Retrieval
+### Introduction: Retrieval
 
 - Slug: `workflows-1-introduction-4-retrieval`
 - Difficulty: beginner
@@ -1073,7 +1073,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from typing import Optional from datetime import datetime from pydantic import BaseModel, Field from openai import OpenAI import os import logging # Set up logging configuration logging.basicConfig( level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s", datefmt="
 
-### Routing
+### Workflow Patterns: Routing
 
 - Slug: `workflows-2-workflow-patterns-2-routing`
 - Difficulty: intermediate
@@ -1082,7 +1082,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: from typing import Optional, Literal from pydantic import BaseModel, Field from openai import OpenAI import os import logging # Set up logging configuration logging.basicConfig( level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s", datefmt="%Y-%m-%d %H:%M:%S", )
 
-### Parallizaton
+### Workflow Patterns: Parallelization
 
 - Slug: `workflows-2-workflow-patterns-3-parallizaton`
 - Difficulty: intermediate
@@ -1091,7 +1091,7 @@ Implications:
 - Last updated: 2026-03-14T14:44:14Z
 - Summary: import asyncio import logging import os import nest_asyncio from openai import AsyncOpenAI from pydantic import BaseModel, Field nest_asyncio.apply() # Set up logging configuration logging.basicConfig( level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s", datefm
 
-### Orchestrator
+### Workflow Patterns: Orchestrator
 
 - Slug: `workflows-2-workflow-patterns-4-orchestrator`
 - Difficulty: intermediate
