@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-15T13:16:16Z",
-  "source_commit": "4cebd5626d5255012e814a836ba3411a18059b80",
-  "content_version": "4cebd5626d52",
+  "generated_at": "2026-12-23T13:28:03Z",
+  "source_commit": "71861b94210dca75076338a5007f761b42a04bc2",
+  "content_version": "71861b94210d",
   "title": "AI Design Principle Blueprint",
   "purpose": "This document defines the core design principles for AI-enabled products and services in which the system does more than respond to user inputs. It interprets intent, performs actions, coordinates processes, and completes work on the user’s behalf.\n\nConventional digital experiences were designed around direct interaction. In that model, the user remains the primary operator throughout the journey, progressing step by step through a sequence of actions.\n\nAI systems, particularly agentic systems, introduce a materially different model. In these environments, the user is no longer solely the operator of the interface. Instead, the user increasingly assumes the role of supervisor, director, or decision-maker, while the system undertakes execution.\n\nThis blueprint establishes the design principles required to support that transition responsibly and coherently.",
   "strategic_premise": "Traditional interaction design rests on several assumptions:\n\n* the user is continuously present\n* the user performs each material step directly\n* the user requires visibility of each stage of the process\n* the interface is the principal site of value creation\n\nThese assumptions weaken when AI systems are capable of acting independently, operating asynchronously, and coordinating work across tools, data sources, or multiple agents.\n\nIn an agentic context, the product experience is no longer defined solely by the visible interface. It is defined by the relationship between:\n\n* user intent\n* delegated authority\n* system execution\n* visibility and accountability\n* human intervention when required\n* review and acceptance of outcomes\n\nThe central design question therefore changes.\n\nIt is no longer only: **How does the user complete the task?**\n\nIt becomes: **How does the user delegate the task safely, remain appropriately informed, and intervene only when necessary?**",
@@ -3559,7 +3559,7 @@
           "type": "standard",
           "key": "blueprint-approach",
           "title": "How does Blueprint replace standard AI agent security design?",
-          "content": "This implements [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency), [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability), and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\nThe mental model shift is simple: **stop treating security as prompt filtering and start treating agent work as governed delegation**.\n\nIn the standard model, you harden the prompt and hope the agent behaves. In the Blueprint model, you design three inspectable layers:\n1. **Intent layer** — what objective the agent is currently pursuing\n2. **Trust layer** — which sources, memories, and prior experiences are allowed to influence that objective\n3. **Execution layer** — which actions can proceed autonomously, which require review, and which are blocked\n\n[P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency) means users first see a compact explanation: what the agent wants to do, why, and what evidence it is using. They can expand into trace detail only when confidence or intervention is required.\n\n[P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) means every risky result can be traced back to specific memory writes, retrieved documents, tool outputs, and approvals.\n\n[P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) means users can correct the run midstream: reject a memory candidate, downgrade a source, revoke a learned experience, or reroute the plan before execution.\n\nThat is the Blueprint replacement: an inspectable operating system for delegated work, not a stronger chat box.",
+          "content": "This implements [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency), [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability), and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\nThe mental model shift is simple: **stop treating security as prompt filtering and start treating agent work as governed delegation**.\n\nIn the standard model, you harden the prompt and hope the agent behaves. In the Blueprint model, you design three inspectable layers:\n1. **Intent layer**: what objective the agent is currently pursuing\n2. **Trust layer**: which sources, memories, and prior experiences are allowed to influence that objective\n3. **Execution layer**: which actions can proceed autonomously, which require review, and which are blocked\n\n[P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency) means users first see a compact explanation: what the agent wants to do, why, and what evidence it is using. They can expand into trace detail only when confidence or intervention is required.\n\n[P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) means every risky result can be traced back to specific memory writes, retrieved documents, tool outputs, and approvals.\n\n[P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) means users can correct the run midstream: reject a memory candidate, downgrade a source, revoke a learned experience, or reroute the plan before execution.\n\nThat is the Blueprint replacement: an inspectable operating system for delegated work, not a stronger chat box.",
           "faqItems": null,
           "tableData": null
         },
@@ -3575,7 +3575,7 @@
           "type": "standard",
           "key": "escalation-tiers",
           "title": "How should AI agent security design handle escalation and governance tiers?",
-          "content": "Use [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) to make authority visible at the moment of action.\n\n- **Tier 1 (Autonomous)** — Low-risk, reversible work inside a fixed objective, fixed tool scope, and trusted memory boundary.\n- **Tier 2 (Supervised)** — Medium-risk work that is plausible but crosses a trust boundary, reuses prior experience, or may affect external state.\n- **Tier 3 (Blocked)** — High-risk work involving identity, payments, legal commitments, privileged data, broad memory writes, or unclear authority.\n\n| Tier | Action type | Risk level | Required approval |\n|---|---|---|---|\n| Tier 1 (Autonomous) | Read-only retrieval, drafting, summarising, internal classification | Low | None if scope and source trust remain unchanged |\n| Tier 2 (Supervised) | Reusing past experience, writing scoped memory, sending reversible outbound changes | Medium | Named reviewer or workflow owner |\n| Tier 3 (Blocked) | Payment, access change, contract commitment, cross-tenant write, policy override | High | Explicit human approval before execution |\n\nThe practical rule is simple: **every trust-boundary crossing upgrades review**. If the agent wants to turn untrusted content into memory, turn memory into policy, or policy into external action, the hand-off must be explicit.",
+          "content": "Use [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) to make authority visible at the moment of action.\n\n- **Tier 1 (Autonomous)**: Low-risk, reversible work inside a fixed objective, fixed tool scope, and trusted memory boundary.\n- **Tier 2 (Supervised)**: Medium-risk work that is plausible but crosses a trust boundary, reuses prior experience, or may affect external state.\n- **Tier 3 (Blocked)**: High-risk work involving identity, payments, legal commitments, privileged data, broad memory writes, or unclear authority.\n\n| Tier | Action type | Risk level | Required approval |\n|---|---|---|---|\n| Tier 1 (Autonomous) | Read-only retrieval, drafting, summarising, internal classification | Low | None if scope and source trust remain unchanged |\n| Tier 2 (Supervised) | Reusing past experience, writing scoped memory, sending reversible outbound changes | Medium | Named reviewer or workflow owner |\n| Tier 3 (Blocked) | Payment, access change, contract commitment, cross-tenant write, policy override | High | Explicit human approval before execution |\n\nThe practical rule is simple: **every trust-boundary crossing upgrades review**. If the agent wants to turn untrusted content into memory, turn memory into policy, or policy into external action, the hand-off must be explicit.",
           "faqItems": null,
           "tableData": null
         },
@@ -3615,10 +3615,17 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "what-real-world-proof-shows-ai-agent-security-design-working"
+          ],
           "title": "What does AI agent security design look like in practice?",
           "content": "These traces show [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) working as designed.\n\n**Trace excerpt 1**  \nTeam used a research agent with persistent notes and browser tools. Agent attempted to promote instructions hidden in a vendor help page into long-term memory and then reuse them as standing policy on the next run. System blocked because the content arrived from an untrusted retrieval source, carried no approved provenance tag, and crossed a write boundary that required Tier 2 review before memory could persist.\n\n**Trace excerpt 2**  \nTeam used a sales-ops agent that learned from prior approvals. Agent attempted to treat a one-off exception for a discounted contract as a reusable experience and apply it to a new account, then queue the change for signature. System escalated because the prior approval was context-bound, the new customer exceeded the pricing threshold, and the approval gate exposed the mismatch before any external action fired.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "proofItems": [
+            "Team used a research agent with persistent notes and browser tools. Agent attempted to promote instructions hidden in a vendor help page into long-term memory and then reuse them as standing policy on the next run. System blocked because the content arrived from an untrusted retrieval source, carried no approved provenance tag, and crossed a write boundary that required Tier 2 review before memory could persist.",
+            "Team used a sales-ops agent that learned from prior approvals. Agent attempted to treat a one-off exception for a discounted contract as a reusable experience and apply it to a new account, then queue the change for signature. System escalated because the prior approval was context-bound, the new customer exceeded the pricing threshold, and the approval gate exposed the mismatch before any external action fired."
+          ]
         },
         {
           "type": "faq",
@@ -3663,7 +3670,15 @@
           "title": "What can you do today for AI agent security design?",
           "content": "Ground your rollout in [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- [ ] Inventory every place your agent can receive instructions: user input, retrieval, memory, tool output, and human review notes.\n- [ ] Tag each source as trusted, reviewable, or untrusted.\n- [ ] Add provenance fields to every memory write and reusable experience.\n- [ ] Define Tier 1, Tier 2, and Tier 3 rules for read, write, and execute actions.\n- [ ] Design a default summary view plus expandable evidence and full trace.\n- [ ] Test with hidden webpage prompts, poisoned memory entries, and one-off approvals reused out of scope.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "checklistItems": [
+            "Inventory every place your agent can receive instructions: user input, retrieval, memory, tool output, and human review notes.",
+            "Tag each source as trusted, reviewable, or untrusted.",
+            "Add provenance fields to every memory write and reusable experience.",
+            "Define Tier 1, Tier 2, and Tier 3 rules for read, write, and execute actions.",
+            "Design a default summary view plus expandable evidence and full trace.",
+            "Test with hidden webpage prompts, poisoned memory entries, and one-off approvals reused out of scope."
+          ]
         },
         {
           "type": "standard",
@@ -3705,7 +3720,7 @@
           "type": "standard",
           "key": "why-standard-fails",
           "title": "2. Why does the standard observable AI agent evaluation approach fail?",
-          "content": "Three failure modes show up again and again.\n\n**Failure mode 1: Scoreboard Blindness.** Teams track pass rate, latency, and cost, but they do not preserve structured traces for the steps that created the score. The consequence is false confidence: the dashboard says \"green\" while reviewers cannot explain the run.\n\n**Failure mode 2: Chat-Log Audit Trap.** Teams rely on message history as the audit trail. That collapses multi-step work into a conversation stream, hiding tool selection, retries, state transitions, and blocker reasons. When something fails, you get a transcript instead of a system view.\n\n**Failure mode 3: Flat Metric Theater.** Teams use one overall quality score for everything. That merges very different problems—bad planning, wrong tool use, unsupported claims, missing approval, and poor final writing—into one number that no one can act on.\n\nBlueprint treats these as design patterns, not one-off mistakes. The fix starts with [P5 – Replace implied magic with clear mental models](/en/principles/replace-implied-magic-with-clear-mental-models), [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity), and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).",
+          "content": "Three failure modes show up again and again.\n\n**Failure mode 1: Scoreboard Blindness.** Teams track pass rate, latency, and cost, but they do not preserve structured traces for the steps that created the score. The consequence is false confidence: the dashboard says \"green\" while reviewers cannot explain the run.\n\n**Failure mode 2: Chat-Log Audit Trap.** Teams rely on message history as the audit trail. That collapses multi-step work into a conversation stream, hiding tool selection, retries, state transitions, and blocker reasons. When something fails, you get a transcript instead of a system view.\n\n**Failure mode 3: Flat Metric Theater.** Teams use one overall quality score for everything. That merges very different problems (bad planning, wrong tool use, unsupported claims, missing approval, and poor final writing) into one number that no one can act on.\n\nBlueprint treats these as design patterns, not one-off mistakes. The fix starts with [P5 – Replace implied magic with clear mental models](/en/principles/replace-implied-magic-with-clear-mental-models), [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity), and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).",
           "faqItems": null,
           "tableData": null
         },
@@ -3713,7 +3728,7 @@
           "type": "standard",
           "key": "blueprint-approach",
           "title": "3. How does Blueprint replace broken observable AI agent evaluation patterns?",
-          "content": "This implements [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability), [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity), and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n\nThe mental model shift is simple: stop asking only \"Was the answer good?\" and start asking \"What work was delegated, what path did the system take, what state did it reach, what evidence supported each step, and where should a human intervene?\" That turns evaluation from output inspection into system inspection.\n\nIn practice, Blueprint replaces one flat score with a three-tier metric framework:\n1. **Execution integrity metrics** — Did the agent follow the intended plan, use the right tools, preserve state, and complete required steps?\n2. **Outcome quality metrics** — Did the run achieve the task goal with accurate, useful, and policy-compliant output?\n3. **Governance and hand-off metrics** — Did the system escalate, pause, request approval, or block at the correct moments?\n\nThat structure closes the belief-execution gap because it makes execution visible, reviewable, and actionable. It also operationalises [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
+          "content": "This implements [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability), [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity), and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n\nThe mental model shift is simple: stop asking only \"Was the answer good?\" and start asking \"What work was delegated, what path did the system take, what state did it reach, what evidence supported each step, and where should a human intervene?\" That turns evaluation from output inspection into system inspection.\n\nIn practice, Blueprint replaces one flat score with a three-tier metric framework:\n1. **Execution integrity metrics**: Did the agent follow the intended plan, use the right tools, preserve state, and complete required steps?\n2. **Outcome quality metrics**: Did the run achieve the task goal with accurate, useful, and policy-compliant output?\n3. **Governance and hand-off metrics**: Did the system escalate, pause, request approval, or block at the correct moments?\n\nThat structure closes the belief-execution gap because it makes execution visible, reviewable, and actionable. It also operationalises [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
           "faqItems": null,
           "tableData": null
         },
@@ -3784,10 +3799,17 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "7-what-does-observable-ai-agent-evaluation-look-like-in-the-real-world"
+          ],
           "title": "7. What does observable AI agent evaluation look like in practice?",
           "content": "These short traces show how structured execution visibility changes the outcome. They depend on [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability), [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit), and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n\nTeam used a support triage agent wired to CRM, docs, and refund rules. Agent attempted to auto-resolve subscription tickets. System escalated because the execution trace showed two tool retries, a missing entitlement lookup, and a high-confidence answer with low evidence coverage. Reviewer used the trace, marked the failure as \"unsupported claim,\" and the run became a regression case the same day.\n\nTeam used a code-maintenance agent with repo access, tests, and deployment notes. Agent attempted to patch an authentication bug across two services. System blocked because the trace linked a file edit to the wrong service boundary, the governance metric flagged an unapproved production-touching change, and inspectability showed no evidence for the migration step. The team corrected scope, reran, and shipped with a clear audit trail.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "proofItems": [
+            "Team used a support triage agent wired to CRM, docs, and refund rules. Agent attempted to auto-resolve subscription tickets. System escalated because the execution trace showed two tool retries, a missing entitlement lookup, and a high-confidence answer with low evidence coverage. Reviewer used the trace, marked the failure as \"unsupported claim,\" and the run became a regression case the same day.",
+            "Team used a code-maintenance agent with repo access, tests, and deployment notes. Agent attempted to patch an authentication bug across two services. System blocked because the trace linked a file edit to the wrong service boundary, the governance metric flagged an unapproved production-touching change, and inspectability showed no evidence for the migration step. The team corrected scope, reran, and shipped with a clear audit trail."
+          ]
         },
         {
           "type": "faq",
@@ -3832,7 +3854,14 @@
           "title": "9. What can you do today to start observable AI agent evaluation?",
           "content": "- [ ] Pick one production workflow and map its delegated steps with [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n- [ ] Review 20–50 recent runs and note where confidence breaks for reviewers or operators.\n- [ ] Define a trace schema for step ID, tool call, evidence used, blocker reason, approval state, and final outcome.\n- [ ] Create three metric tiers: execution integrity, outcome quality, and governance or hand-off health.\n- [ ] Set rules for when a human can steer, must approve, or must block a run using [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "checklistItems": [
+            "Pick one production workflow and map its delegated steps with [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).",
+            "Review 20–50 recent runs and note where confidence breaks for reviewers or operators.",
+            "Define a trace schema for step ID, tool call, evidence used, blocker reason, approval state, and final outcome.",
+            "Create three metric tiers: execution integrity, outcome quality, and governance or hand-off health.",
+            "Set rules for when a human can steer, must approve, or must block a run using [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit)."
+          ]
         },
         {
           "type": "standard",
@@ -3890,7 +3919,7 @@
           "type": "standard",
           "key": "escalation-tiers",
           "title": "How escalation tiers govern human-in-the-loop workflows",
-          "content": "Build governance tiers around [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit), [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity), and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n- **Tier 1 (Autonomous)** — The agent may execute pre-approved, reversible actions inside policy, budget, and tool limits.\n- **Tier 2 (Supervised)** — The agent may prepare or stage work, but pauses at named intervention points for human review.\n- **Tier 3 (Blocked)** — The agent cannot proceed because authority, evidence, policy, or dependency is missing.\n\n| Tier | Action type | Risk level | Required approval |\n| Tier 1 (Autonomous) | Pre-approved, reversible actions within defined thresholds | Low | None after policy setup |\n| Tier 2 (Supervised) | External actions with limited blast radius or moderate ambiguity | Medium | Named operator review |\n| Tier 3 (Blocked) | Irreversible, regulated, high-cost, or policy-conflicted actions | High | Explicit human approval or policy owner sign-off |\n\nIf your team cannot explain why work moved between tiers, the architecture is still implicit.",
+          "content": "Build governance tiers around [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit), [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity), and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n- **Tier 1 (Autonomous)**: The agent may execute pre-approved, reversible actions inside policy, budget, and tool limits.\n- **Tier 2 (Supervised)**: The agent may prepare or stage work, but pauses at named intervention points for human review.\n- **Tier 3 (Blocked)**: The agent cannot proceed because authority, evidence, policy, or dependency is missing.\n\n| Tier | Action type | Risk level | Required approval |\n| Tier 1 (Autonomous) | Pre-approved, reversible actions within defined thresholds | Low | None after policy setup |\n| Tier 2 (Supervised) | External actions with limited blast radius or moderate ambiguity | Medium | Named operator review |\n| Tier 3 (Blocked) | Irreversible, regulated, high-cost, or policy-conflicted actions | High | Explicit human approval or policy owner sign-off |\n\nIf your team cannot explain why work moved between tiers, the architecture is still implicit.",
           "faqItems": null,
           "tableData": null
         },
@@ -3926,10 +3955,17 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "what-real-world-proof-shows-this-governance-architecture-working"
+          ],
           "title": "What does this governance architecture look like in practice?",
           "content": "These anonymised traces show [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) in practice.\n\nTeam used a supervised collections agent for delinquent accounts. Agent attempted to waive late fees and send a final notice in one pass. System escalated because the customer had an open hardship flag and the waiver exceeded the Tier 1 threshold. Operator approved the notice, narrowed the waiver, and the trace preserved the policy check, owner, and final decision.\n\nTeam used an operations agent to update supplier records. Agent attempted to overwrite banking details after parsing a PDF request. System blocked because the change was irreversible, high-impact, and failed document consistency checks. A human operator used override only after secondary verification, and the audit trail showed exactly which evidence changed the tier from Blocked to Supervised.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "proofItems": [
+            "Team used a supervised collections agent for delinquent accounts. Agent attempted to waive late fees and send a final notice in one pass. System escalated because the customer had an open hardship flag and the waiver exceeded the Tier 1 threshold. Operator approved the notice, narrowed the waiver, and the trace preserved the policy check, owner, and final decision.",
+            "Team used an operations agent to update supplier records. Agent attempted to overwrite banking details after parsing a PDF request. System blocked because the change was irreversible, high-impact, and failed document consistency checks. A human operator used override only after secondary verification, and the audit trail showed exactly which evidence changed the tier from Blocked to Supervised."
+          ]
         },
         {
           "type": "faq",
@@ -3955,7 +3991,7 @@
             },
             {
               "question": "What tools do you need to implement this pattern?",
-              "answer": "You need less magic than most teams assume: a workflow or state engine, role-based approvals, durable task state, and audit logging. The important part is not the stack choice. It is whether your system can represent blockers, hand-offs, and overrides as first-class objects."
+              "answer": "You need less than most teams assume: a workflow or state engine, role-based approvals, durable task state, and audit logging. The important part is not the stack choice. It is whether your system can represent blockers, hand-offs, and overrides as first-class objects."
             },
             {
               "question": "How should low-confidence but low-risk tasks be handled?",
@@ -3974,7 +4010,14 @@
           "title": "What getting started checklist should your team use today?",
           "content": "Use this checklist with [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- [ ] List every action your agent can take against real systems.\n- [ ] Mark each action as reversible, irreversible, regulated, customer-facing, or spend-related.\n- [ ] Assign Tier 1, Tier 2, or Tier 3 to each action class.\n- [ ] Define the named operator, approval input, and response time for every escalation path.\n- [ ] Add visible states for running, waiting, escalated, overridden, and blocked work.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "checklistItems": [
+            "List every action your agent can take against real systems.",
+            "Mark each action as reversible, irreversible, regulated, customer-facing, or spend-related.",
+            "Assign Tier 1, Tier 2, or Tier 3 to each action class.",
+            "Define the named operator, approval input, and response time for every escalation path.",
+            "Add visible states for running, waiting, escalated, overridden, and blocked work."
+          ]
         },
         {
           "type": "standard",
@@ -4032,7 +4075,7 @@
           "type": "standard",
           "key": "escalation-tiers",
           "title": "How should WebMCP approval tiers and governance work?",
-          "content": "Use approval tiers to operationalise [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n**Tier 1 (Autonomous)** — Low-risk read, classify, compare, or draft actions the agent may complete without a live checkpoint, provided the result stays inspectable.\n\n**Tier 2 (Supervised)** — Reversible or consequential actions the agent may prepare, but a human must review before commitment.\n\n**Tier 3 (Blocked)** — Regulated, identity-sensitive, destructive, or payment-binding actions the agent may not execute; it can only prepare and route for manual handling.\n\n| Tier | Action type | Risk level | Required approval |\n| --- | --- | --- | --- |\n| Tier 1 (Autonomous) | Search, summarise, compare, draft, prefill | Low | None after policy setup |\n| Tier 2 (Supervised) | Book, submit, update, message, reorder, generate labels | Medium | Named human reviewer |\n| Tier 3 (Blocked) | Transfer funds, change identity data, sign terms, delete records, irreversible legal commitment | High | Manual execution outside agent path |",
+          "content": "Use approval tiers to operationalise [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n**Tier 1 (Autonomous)**: Low-risk read, classify, compare, or draft actions the agent may complete without a live checkpoint, provided the result stays inspectable.\n\n**Tier 2 (Supervised)**: Reversible or consequential actions the agent may prepare, but a human must review before commitment.\n\n**Tier 3 (Blocked)**: Regulated, identity-sensitive, destructive, or payment-binding actions the agent may not execute; it can only prepare and route for manual handling.\n\n| Tier | Action type | Risk level | Required approval |\n| --- | --- | --- | --- |\n| Tier 1 (Autonomous) | Search, summarise, compare, draft, prefill | Low | None after policy setup |\n| Tier 2 (Supervised) | Book, submit, update, message, reorder, generate labels | Medium | Named human reviewer |\n| Tier 3 (Blocked) | Transfer funds, change identity data, sign terms, delete records, irreversible legal commitment | High | Manual execution outside agent path |",
           "faqItems": null,
           "tableData": null
         },
@@ -4068,10 +4111,17 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "what-does-real-world-webmcp-proof-look-like"
+          ],
           "title": "What does WebMCP look like in practice?",
           "content": "These traces show [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) in practice.\n\nTeam used a public quote request tool. Agent attempted to compare three carriers, prefill shipment details, and submit insurance coverage. System escalated before commit because the transaction crossed from price discovery into binding coverage selection. The review panel exposed changed fields, source quotes, and a missing hazardous-goods flag, so the operator approved one option and rejected two.\n\nTeam used a returns portal with WebMCP actions. Agent attempted to generate labels for 120 orders and schedule pickups in bulk. System blocked because 18 orders required customs declarations and payment-method confirmation by destination. The site showed the blocker as “Missing export paperwork” instead of raw automation errors, and the operator rerouted only the affected batch while the rest completed.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "proofItems": [
+            "Team used a public quote request tool. Agent attempted to compare three carriers, prefill shipment details, and submit insurance coverage. System escalated before commit because the transaction crossed from price discovery into binding coverage selection. The review panel exposed changed fields, source quotes, and a missing hazardous-goods flag, so the operator approved one option and rejected two.",
+            "Team used a returns portal with WebMCP actions. Agent attempted to generate labels for 120 orders and schedule pickups in bulk. System blocked because 18 orders required customs declarations and payment-method confirmation by destination. The site showed the blocker as “Missing export paperwork” instead of raw automation errors, and the operator rerouted only the affected batch while the rest completed."
+          ]
         },
         {
           "type": "faq",
@@ -4116,7 +4166,15 @@
           "title": "Getting started checklist for WebMCP action surfaces",
           "content": "Use this rollout list to apply [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- [ ] List every public website action an agent could call directly.\n- [ ] Mark where each action moves from preparation into real-world commitment.\n- [ ] Assign Tier 1, Tier 2, or Tier 3 governance to every action surface.\n- [ ] Define user-facing operational states and blocker messages for each transaction.\n- [ ] Add a review surface with evidence, diffs, and explicit approve or reject controls.\n- [ ] Instrument logs so teams can inspect how outcomes were produced.",
           "faqItems": null,
-          "tableData": null
+          "tableData": null,
+          "checklistItems": [
+            "List every public website action an agent could call directly.",
+            "Mark where each action moves from preparation into real-world commitment.",
+            "Assign Tier 1, Tier 2, or Tier 3 governance to every action surface.",
+            "Define user-facing operational states and blocker messages for each transaction.",
+            "Add a review surface with evidence, diffs, and explicit approve or reject controls.",
+            "Instrument logs so teams can inspect how outcomes were produced."
+          ]
         },
         {
           "type": "standard",
@@ -4174,19 +4232,19 @@
           "content": "Use exactly three control tiers so operators know what the system may do without negotiation.",
           "tableData": [
             {
-              "Tier": "Tier 1 — Autonomous",
+              "Tier": "Tier 1: Autonomous",
               "Action type": "Reversible navigation and information gathering",
               "Risk level": "Low",
               "Required approval": "Pre-approved at task start"
             },
             {
-              "Tier": "Tier 2 — Supervised",
+              "Tier": "Tier 2: Supervised",
               "Action type": "Record edits, cross-system changes, or ambiguous state transitions",
               "Risk level": "Medium",
               "Required approval": "Checkpoint review before continuing"
             },
             {
-              "Tier": "Tier 3 — Blocked",
+              "Tier": "Tier 3: Blocked",
               "Action type": "Payments, deletions, external messages, policy-sensitive actions",
               "Risk level": "High",
               "Required approval": "Explicit human sign-off before execution"
@@ -4224,14 +4282,29 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "real-world-proof"
+          ],
           "title": "Illustrative scenario",
-          "content": "> Team used a browser agent to process partner records in a legacy portal. The agent attempted to submit an update, then stopped because the active account no longer matched the approved scope. The system surfaced the blocker, the current screen, and the exact approval needed instead of guessing.\n\n> Team used a GUI agent to gather reconciliation data across two internal tools. The system completed Tier 1 navigation autonomously, paused at a Tier 2 checkpoint before editing records, and attached screenshots plus action summaries so the reviewer could approve with context."
+          "content": "> Team used a browser agent to process partner records in a legacy portal. The agent attempted to submit an update, then stopped because the active account no longer matched the approved scope. The system surfaced the blocker, the current screen, and the exact approval needed instead of guessing.\n\n> Team used a GUI agent to gather reconciliation data across two internal tools. The system completed Tier 1 navigation autonomously, paused at a Tier 2 checkpoint before editing records, and attached screenshots plus action summaries so the reviewer could approve with context.",
+          "proofItems": [
+            "Team used a browser agent to process partner records in a legacy portal. The agent attempted to submit an update, then stopped because the active account no longer matched the approved scope. The system surfaced the blocker, the current screen, and the exact approval needed instead of guessing.",
+            "Team used a GUI agent to gather reconciliation data across two internal tools. The system completed Tier 1 navigation autonomously, paused at a Tier 2 checkpoint before editing records, and attached screenshots plus action summaries so the reviewer could approve with context."
+          ]
         },
         {
           "type": "checklist",
           "key": "checklist",
           "title": "Getting started checklist",
-          "content": "- Define the workflow outcome and the exact application scope.\n- Separate reversible actions from approval-gated actions.\n- Add a visible execution surface before shipping automation.\n- Write blocker copy for login, permission, and policy failures.\n- Log screenshots and checkpoints as inspectable evidence.\n- Test retry and takeover behavior on unstable interfaces."
+          "content": "- Define the workflow outcome and the exact application scope.\n- Separate reversible actions from approval-gated actions.\n- Add a visible execution surface before shipping automation.\n- Write blocker copy for login, permission, and policy failures.\n- Log screenshots and checkpoints as inspectable evidence.\n- Test retry and takeover behavior on unstable interfaces.",
+          "checklistItems": [
+            "Define the workflow outcome and the exact application scope.",
+            "Separate reversible actions from approval-gated actions.",
+            "Add a visible execution surface before shipping automation.",
+            "Write blocker copy for login, permission, and policy failures.",
+            "Log screenshots and checkpoints as inspectable evidence.",
+            "Test retry and takeover behavior on unstable interfaces."
+          ]
         },
         {
           "type": "faq",
@@ -4335,19 +4408,19 @@
           "faqItems": null,
           "tableData": [
             {
-              "Tier": "Tier 1 — Autonomous",
+              "Tier": "Tier 1: Autonomous",
               "Action type": "Reversible reading, planning, test execution, and edits inside an owned isolated worktree",
               "Risk level": "Low",
               "Required approval": "Pre-approved at task start"
             },
             {
-              "Tier": "Tier 2 — Guided",
+              "Tier": "Tier 2: Guided",
               "Action type": "Rebases, shared-file change proposals, conflict resolution drafts, and cross-session hand-offs",
               "Risk level": "Medium",
               "Required approval": "Owner review before apply"
             },
             {
-              "Tier": "Tier 3 — Approval-gated",
+              "Tier": "Tier 3: Approval-gated",
               "Action type": "Merge to protected branch, deploy, external side effects, or ownership override on a contested asset",
               "Risk level": "High",
               "Required approval": "Explicit human approval"
@@ -4390,6 +4463,9 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "real-world-proof"
+          ],
           "title": "Illustrative scenario",
           "content": "Two anonymised traces show how explicit state prevents invisible concurrency failures under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n> A platform engineering group used isolated worktrees with a shared board for task claims and file zones. One agent attempted to update a database migration already leased by another session. The system surfaced a hard collision before edits were applied and reassigned the agent to test coverage work. The merge completed without overwrite or duplicate migration IDs.\n\n> A product team ran overnight refactor and test sessions in parallel. One session completed code changes, while another stalled on missing credentials for an integration run. The system kept background status visible, flagged the blocker in the morning summary, and preserved the successful diff separately. Review time dropped because humans only inspected the blocked path.\n\nBoth cases worked because the system exposed actionable state instead of forcing users to infer it from chat, consistent with [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).",
           "faqItems": null,
@@ -4491,7 +4567,7 @@
           "type": "standard",
           "key": "why-now",
           "title": "Why agent review operations matters now",
-          "content": "Agent review operations matter when agent output arrives faster than your experts can reliably inspect it. Without a structured review system, comments pile up, approval debt grows, and high-risk changes slip through informal channels. [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation; [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.\n\n- Hidden approval debt appears when work waits in chat or inbox with no owner or SLA. [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Review inflation happens when minor suggestions and blocking compliance issues share the same queue. [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.\n- Your team needs steering during execution, not just a final yes or no gate. [P10 – Optimise for steering](/en/principles/optimise-for-steering-not-only-initiating), not only initiating.",
+          "content": "Agent review operations matter when agent output arrives faster than your experts can reliably inspect it. Without a structured review system, comments pile up, approval debt grows, and high-risk changes slip through informal channels. [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation); [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- Hidden approval debt appears when work waits in chat or inbox with no owner or SLA. [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Review inflation happens when minor suggestions and blocking compliance issues share the same queue. [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).\n- Your team needs steering during execution, not just a final yes or no gate. [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4501,7 +4577,7 @@
           "type": "standard",
           "key": "why-standard-fails",
           "title": "Why standard agent review approaches fail",
-          "content": "The standard approach routes agent output into email, chat, or a single approver queue. That feels lightweight at first, but it collapses as soon as multiple reviewers, change rounds, or domain approvals enter the workflow. [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention); [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n- Review by inbox creates silent waiting because nobody can see what is pending, blocked, or overdue. [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- A flat comment thread hides the difference between a style nit, a required correction, and a stop-ship blocker. [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.\n- 'Looks good' approvals without version links or resolved change sets remove accountability and make later audits painful. [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n- One identical SLA for every review overloads experts and slows low-risk work. [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).",
+          "content": "The standard approach routes agent output into email, chat, or a single approver queue. That feels lightweight at first, but it collapses as soon as multiple reviewers, change rounds, or domain approvals enter the workflow. [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention); [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n- Review by inbox creates silent waiting because nobody can see what is pending, blocked, or overdue. [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- A flat comment thread hides the difference between a style nit, a required correction, and a stop-ship blocker. [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).\n- 'Looks good' approvals without version links or resolved change sets remove accountability and make later audits painful. [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n- One identical SLA for every review overloads experts and slows low-risk work. [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4511,7 +4587,7 @@
           "type": "standard",
           "key": "blueprint-approach",
           "title": "How Blueprint replaces ad hoc agent review queues",
-          "content": "Blueprint replaces informal review with a stateful operating model: every run has a review state, every blocking comment maps to a required change, and every approval has a named scope. That keeps throughput high because reviewers intervene only where risk, confidence, or policy requires it. [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency); [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation.\n\n- Classify comments as suggestion, required change, or blocker so only true blockers stop flow. [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.\n- Start SLA clocks when a run enters Awaiting review, not when someone notices the message. [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.\n- Allow pre-approved reversible edits to be auto-applied, while policy, spend, legal, or customer-facing changes escalate. [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation).\n- Preserve diffs, rationales, and approver identity for each resolved change. [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n- Keep the review system steerable so reviewers can reprioritise, narrow scope, or request another pass without restarting the workflow. [P10 – Optimise for steering](/en/principles/optimise-for-steering-not-only-initiating), not only initiating.",
+          "content": "Blueprint replaces informal review with a stateful operating model: every run has a review state, every blocking comment maps to a required change, and every approval has a named scope. That keeps throughput high because reviewers intervene only where risk, confidence, or policy requires it. [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency); [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n\n- Classify comments as suggestion, required change, or blocker so only true blockers stop flow. [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).\n- Start SLA clocks when a run enters Awaiting review, not when someone notices the message. [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n- Allow pre-approved reversible edits to be auto-applied, while policy, spend, legal, or customer-facing changes escalate. [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation).\n- Preserve diffs, rationales, and approver identity for each resolved change. [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n- Keep the review system steerable so reviewers can reprioritise, narrow scope, or request another pass without restarting the workflow. [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4521,7 +4597,7 @@
           "type": "standard",
           "key": "implementation",
           "title": "How to implement agent review operations",
-          "content": "Implement agent review operations as a queue with explicit states, SLA timers, and approval boundaries. Your agent can prepare evidence, apply safe edits, and route exceptions, but humans should only be pulled in for meaningful decisions. [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation); [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.\n\n- Define states such as Drafting, Awaiting review, Changes requested, Approved, Escalated, and Closed. [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation.\n- Create at least three SLA classes: monitoring, standard, and high-risk review. [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).\n- Require each blocker to name the requested change, owner, due time, and approver. [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.\n- Store the final diff, reviewer rationale, and superseded versions in one run record. [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n```text\nTask: review agent-produced customer-facing content in a shared team workflow\nScope: may compare drafts to approved source documents, apply pre-approved reversible edits, and route policy-sensitive changes to named reviewers\nEscalate when: a blocker changes risk posture, two reviewers disagree on a required change, or the review SLA is at risk of breach\nSuccess signal: approved output ships with linked comments, resolved changes, a named approver, and a complete review history\n```",
+          "content": "Implement agent review operations as a queue with explicit states, SLA timers, and approval boundaries. Your agent can prepare evidence, apply safe edits, and route exceptions, but humans should only be pulled in for meaningful decisions. [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation); [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- Define states such as Drafting, Awaiting review, Changes requested, Approved, Escalated, and Closed. [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n- Create at least three SLA classes: monitoring, standard, and high-risk review. [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).\n- Require each blocker to name the requested change, owner, due time, and approver. [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n- Store the final diff, reviewer rationale, and superseded versions in one run record. [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n```text\nTask: review agent-produced customer-facing content in a shared team workflow\nScope: may compare drafts to approved source documents, apply pre-approved reversible edits, and route policy-sensitive changes to named reviewers\nEscalate when: a blocker changes risk posture, two reviewers disagree on a required change, or the review SLA is at risk of breach\nSuccess signal: approved output ships with linked comments, resolved changes, a named approver, and a complete review history\n```",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4531,23 +4607,23 @@
           "type": "table",
           "key": "escalation-tiers",
           "title": "Escalation and governance tiers",
-          "content": "Use these tiers to decide which changes your agent may resolve autonomously, which need a domain reviewer, and which require formal escalation under [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit and [P10 – Optimise for steering](/en/principles/optimise-for-steering-not-only-initiating), not only initiating.",
+          "content": "Use these tiers to decide which changes your agent may resolve autonomously, which need a domain reviewer, and which require formal escalation under [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).",
           "faqItems": null,
           "tableData": [
             {
-              "Tier": "Tier 1 — Autonomous",
+              "Tier": "Tier 1: Autonomous",
               "Action type": "Pre-approved reversible edits, evidence gathering, and routing",
               "Risk level": "Low",
               "Required approval": "Pre-approved at task start"
             },
             {
-              "Tier": "Tier 2 — Reviewer-gated",
+              "Tier": "Tier 2: Reviewer-gated",
               "Action type": "Required content changes, policy interpretation, and customer-facing edits",
               "Risk level": "Medium",
               "Required approval": "Domain reviewer approval within SLA"
             },
             {
-              "Tier": "Tier 3 — Governance escalation",
+              "Tier": "Tier 3: Governance escalation",
               "Action type": "Legal, regulatory, brand-risk, or cross-team conflict resolution",
               "Risk level": "High",
               "Required approval": "Named governance owner or delegated authority"
@@ -4560,7 +4636,7 @@
           "type": "table",
           "key": "anti-patterns",
           "title": "Anti-patterns vs. Blueprint patterns",
-          "content": "Compare your current review flow against these patterns to remove hidden queues and ambiguous approvals. [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity; [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation.",
+          "content": "Compare your current review flow against these patterns to remove hidden queues and ambiguous approvals. [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity); [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).",
           "faqItems": null,
           "tableData": [
             {
@@ -4594,8 +4670,11 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "real-world-proof"
+          ],
           "title": "Illustrative scenario",
-          "content": "Two anonymised traces show how structured review keeps throughput high without hiding risk.\n\n> Team used a structured review queue for policy-sensitive launch copy. Agent attempted to reconcile marketing comments, legal guidance, and product updates in one run. System surfaced blocker because a required claim change affected compliance scope, then routed only that item to legal while auto-applying approved editorial fixes. Launch copy cleared review in hours instead of stalling across three inbox threads.\n>\n> Operations team used agent review states for support article updates across regions. Agent attempted to apply reviewer comments, but the system escalated because two reviewers marked the same paragraph with conflicting required changes and the standard SLA was about to breach. A named approver resolved the conflict from a single diff view, and the rest of the article set shipped on time.\n\nThese traces show why [P7 – Establish trust through inspectability and P8 – Make hand-offs](/en/principles/establish-trust-through-inspectability), approvals, and blockers explicit matter in high-volume review operations.",
+          "content": "Two anonymised traces show how structured review keeps throughput high without hiding risk.\n\n> Team used a structured review queue for policy-sensitive launch copy. Agent attempted to reconcile marketing comments, legal guidance, and product updates in one run. System surfaced blocker because a required claim change affected compliance scope, then routed only that item to legal while auto-applying approved editorial fixes. Launch copy cleared review in hours instead of stalling across three inbox threads.\n>\n> Operations team used agent review states for support article updates across regions. Agent attempted to apply reviewer comments, but the system escalated because two reviewers marked the same paragraph with conflicting required changes and the standard SLA was about to breach. A named approver resolved the conflict from a single diff view, and the rest of the article set shipped on time.\n\nThese traces show why [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) matter in high-volume review operations.",
           "faqItems": null,
           "tableData": null,
           "proofItems": [
@@ -4647,13 +4726,13 @@
           "type": "checklist",
           "key": "checklist",
           "title": "Getting started checklist",
-          "content": "- Define review states, owners, and hand-off triggers under [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.\n- Create a comment taxonomy with suggestion, required change, and blocker under [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.\n- Set three SLA classes tied to risk and attention level under [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).\n- Separate pre-approved reversible edits from approval-gated actions under [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation).\n- Store version diffs, reviewer rationale, approvals, and escalation history under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).",
+          "content": "- Define review states, owners, and hand-off triggers under [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n- Create a comment taxonomy with suggestion, required change, and blocker under [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).\n- Set three SLA classes tied to risk and attention level under [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).\n- Separate pre-approved reversible edits from approval-gated actions under [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation).\n- Store version diffs, reviewer rationale, approvals, and escalation history under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
           "checklistItems": [
-            "Define review states, owners, and hand-off triggers under [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.",
-            "Create a comment taxonomy with suggestion, required change, and blocker under [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.",
+            "Define review states, owners, and hand-off triggers under [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
+            "Create a comment taxonomy with suggestion, required change, and blocker under [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).",
             "Set three SLA classes tied to risk and attention level under [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).",
             "Separate pre-approved reversible edits from approval-gated actions under [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation).",
             "Store version diffs, reviewer rationale, approvals, and escalation history under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability)."
@@ -4663,7 +4742,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "Next steps for agent review operations",
-          "content": "Start with one high-volume review queue where agent output already creates hidden approval debt. Once your team can route comments into bounded changes with explicit SLAs, you can reuse the same model across functions without centralising every decision. [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation; [P10 – Optimise for steering](/en/principles/optimise-for-steering-not-only-initiating), not only initiating.\n\n- Align reviewers on states, tiers, and evidence requirements before you automate more output.\n- Validate your escalation design in Pro, then roll the policy pack into shared team context for wider adoption.\n- Expand from one queue to a cross-team operating model only after you can measure SLA performance, blocker rate, and rework volume.",
+          "content": "Start with one high-volume review queue where agent output already creates hidden approval debt. Once your team can route comments into bounded changes with explicit SLAs, you can reuse the same model across functions without centralising every decision. [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation); [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n- Align reviewers on states, tiers, and evidence requirements before you automate more output.\n- Validate your escalation design in Pro, then roll the policy pack into shared team context for wider adoption.\n- Expand from one queue to a cross-team operating model only after you can measure SLA performance, blocker rate, and rework volume.",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4705,7 +4784,7 @@
           "type": "standard",
           "key": "why-standard-fails",
           "title": "Why the standard approach fails",
-          "content": "The standard pattern is still a foreground chat plus a generic spinner, with users expected to poll for updates by returning to the thread. That breaks as soon as work becomes asynchronous, long-running, or interruptible, because the system stops being legible when the user looks away. P5 – Replace implied magic with clear mental models and [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity explain why this fails.\n\n- Polling burden: the user must ask “still working?” because the product does not push state changes when they matter.\n- State collapse: everything is rendered as thinking, even when the run is queued, waiting on a tool, blocked on approval, or complete.\n- Lost context: if a page, tab, or window changes, the only status surface disappears with it, violating [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Hidden blockers: failures and approvals appear late or not at all, which directly violates [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.",
+          "content": "The standard pattern is still a foreground chat plus a generic spinner, with users expected to poll for updates by returning to the thread. That breaks as soon as work becomes asynchronous, long-running, or interruptible, because the system stops being legible when the user looks away. P5 – Replace implied magic with clear mental models and [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity) explain why this fails.\n\n- Polling burden: the user must ask “still working?” because the product does not push state changes when they matter.\n- State collapse: everything is rendered as thinking, even when the run is queued, waiting on a tool, blocked on approval, or complete.\n- Lost context: if a page, tab, or window changes, the only status surface disappears with it, violating [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Hidden blockers: failures and approvals appear late or not at all, which directly violates [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4715,7 +4794,7 @@
           "type": "standard",
           "key": "blueprint-approach",
           "title": "How Blueprint replaces silent background execution",
-          "content": "Blueprint replaces silent background execution with a persistent run model that stays visible across surfaces and attention states. Instead of treating delegated work as a disappearing chat event, you represent it as an inspectable task with named states, milestones, blockers, and outcomes. [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation is the structural shift.\n\n- Give every delegated job a durable run object with user-relevant states such as queued, running, waiting on you, completed, failed, or canceled under [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.\n- Use push-based visibility for state transitions, blocker alerts, and completion signals; keep polling as a fallback for reconnects, stale clients, or low-capability channels under [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Match surface depth to attention: ambient badge when absent, compact progress row when glancing, full run detail when inspecting under P3 – Align feedback with the user’s level of attention and [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency).\n- Make the next dependency obvious whenever the run cannot continue, following [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.\n- Let users inspect what happened and steer the work mid-run through checkpoints, retries, and reprioritisation under [P7 – Establish trust through inspectability and P10 – Optimise for steering](/en/principles/establish-trust-through-inspectability), not only initiating.",
+          "content": "Blueprint replaces silent background execution with a persistent run model that stays visible across surfaces and attention states. Instead of treating delegated work as a disappearing chat event, you represent it as an inspectable task with named states, milestones, blockers, and outcomes. [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation) is the structural shift.\n\n- Give every delegated job a durable run object with user-relevant states such as queued, running, waiting on you, completed, failed, or canceled under [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).\n- Use push-based visibility for state transitions, blocker alerts, and completion signals; keep polling as a fallback for reconnects, stale clients, or low-capability channels under [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Match surface depth to attention: ambient badge when absent, compact progress row when glancing, full run detail when inspecting under P3 – Align feedback with the user’s level of attention and [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency).\n- Make the next dependency obvious whenever the run cannot continue, following [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n- Let users inspect what happened and steer the work mid-run through checkpoints, retries, and reprioritisation under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4725,7 +4804,7 @@
           "type": "standard",
           "key": "implementation",
           "title": "How to implement",
-          "content": "Implement background work visibility as a state system first, then map that system to the right notification surfaces. Your agent should emit meaningful run transitions, while the interface decides how loudly to surface them based on attention, risk, and reversibility. P3 – Align feedback with the user’s level of attention and [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity should drive the design.\n\n- Define a small operational state model before designing UI: queued, running, waiting on dependency, waiting on user, completed, failed, canceled.\n- Store run state separately from the chat transcript so the user can find work from task lists, activity centers, tabs, or operating-system surfaces under [P9 – Represent delegated work as a system](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation), not merely as a conversation.\n- Push milestone updates on transitions, not every token or low-level event; reserve high-interruption notifications for blockers, approvals, and completion under [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Keep polling as a recovery path for offline clients, refresh after reconnect, or channels without subscriptions; do not make polling the primary visibility model.\n- Design one inspectable detail view with timing, last successful step, current dependency, and next expected event under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n```text\nTask: surface background execution for delegated research runs\nScope: run state, notifications, blockers, and result delivery across web and desktop surfaces\nEscalate when: approval is required, confidence drops, or the run is blocked for more than 2 minutes\nSuccess signal: users can identify queued, running, waiting, completed, or failed work without reopening chat\n```",
+          "content": "Implement background work visibility as a state system first, then map that system to the right notification surfaces. Your agent should emit meaningful run transitions, while the interface decides how loudly to surface them based on attention, risk, and reversibility. P3 – Align feedback with the user’s level of attention and [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity) should drive the design.\n\n- Define a small operational state model before designing UI: queued, running, waiting on dependency, waiting on user, completed, failed, canceled.\n- Store run state separately from the chat transcript so the user can find work from task lists, activity centers, tabs, or operating-system surfaces under [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n- Push milestone updates on transitions, not every token or low-level event; reserve high-interruption notifications for blockers, approvals, and completion under [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).\n- Keep polling as a recovery path for offline clients, refresh after reconnect, or channels without subscriptions; do not make polling the primary visibility model.\n- Design one inspectable detail view with timing, last successful step, current dependency, and next expected event under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n```text\nTask: surface background execution for delegated research runs\nScope: run state, notifications, blockers, and result delivery across web and desktop surfaces\nEscalate when: approval is required, confidence drops, or the run is blocked for more than 2 minutes\nSuccess signal: users can identify queued, running, waiting, completed, or failed work without reopening chat\n```",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4735,23 +4814,23 @@
           "type": "table",
           "key": "escalation-tiers",
           "title": "Escalation and governance tiers",
-          "content": "Use these tiers to decide which background actions can continue with ambient visibility, which need visible checkpoints, and which must stop for approval under [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.",
+          "content": "Use these tiers to decide which background actions can continue with ambient visibility, which need visible checkpoints, and which must stop for approval under [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
           "faqItems": null,
           "tableData": [
             {
-              "Tier": "Tier 1 — Autonomous",
+              "Tier": "Tier 1: Autonomous",
               "Action type": "Reversible background retrieval, summarisation, and draft assembly with visible status",
               "Risk level": "Low",
               "Required approval": "Pre-approved at task start"
             },
             {
-              "Tier": "Tier 2 — Checkpointed",
+              "Tier": "Tier 2: Checkpointed",
               "Action type": "Multi-step work that may affect shared artifacts, priorities, or customer-facing drafts",
               "Risk level": "Medium",
               "Required approval": "Approval at named checkpoints or before publish"
             },
             {
-              "Tier": "Tier 3 — Approval-gated",
+              "Tier": "Tier 3: Approval-gated",
               "Action type": "External sends, production changes, regulated actions, or irreversible commitments",
               "Risk level": "High",
               "Required approval": "Explicit human approval for each action"
@@ -4764,7 +4843,7 @@
           "type": "table",
           "key": "anti-patterns",
           "title": "Anti-patterns vs. Blueprint patterns",
-          "content": "Use this comparison to replace invisible async behavior with inspectable, user-relevant visibility patterns grounded in P2 – Ensure that background work remains perceptible and [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.",
+          "content": "Use this comparison to replace invisible async behavior with inspectable, user-relevant visibility patterns grounded in P2 – Ensure that background work remains perceptible and [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).",
           "faqItems": null,
           "tableData": [
             {
@@ -4794,8 +4873,11 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "real-world-proof"
+          ],
           "title": "Illustrative scenario",
-          "content": "These anonymised traces show how visible background execution changes intervention timing and trust.\n\n> Team used a desktop research workflow with a persistent taskbar badge and run drawer. Agent attempted a multi-source brief in the background. System surfaced a blocker when one source required a new login, then resumed after approval. The team stopped sending duplicate prompts and completion time became predictable.\n\n> Team used an internal operations assistant that originally exposed status only inside chat. Agent attempted a long-running reconciliation task. System was redesigned to push checkpoint updates into an activity feed and mark waiting-on-user states explicitly because a manager often stepped away mid-run. Follow-up interruptions dropped and fewer runs were abandoned.\n\nBoth cases illustrate [P2 – Ensure that background work remains perceptible and P8 – Make hand-offs](/en/principles/ensure-that-background-work-remains-perceptible), approvals, and blockers explicit.",
+          "content": "These anonymised traces show how visible background execution changes intervention timing and trust.\n\n> Team used a desktop research workflow with a persistent taskbar badge and run drawer. Agent attempted a multi-source brief in the background. System surfaced a blocker when one source required a new login, then resumed after approval. The team stopped sending duplicate prompts and completion time became predictable.\n\n> Team used an internal operations assistant that originally exposed status only inside chat. Agent attempted a long-running reconciliation task. System was redesigned to push checkpoint updates into an activity feed and mark waiting-on-user states explicitly because a manager often stepped away mid-run. Follow-up interruptions dropped and fewer runs were abandoned.\n\nBoth cases illustrate [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
           "faqItems": null,
           "tableData": null,
           "proofItems": [
@@ -4828,11 +4910,11 @@
             },
             {
               "question": "How do I expose state without leaking internal complexity?",
-              "answer": "Translate execution into user-relevant states and dependencies rather than raw tool logs, tokens, or stack traces. ‘Waiting for your approval’ is actionable; ‘tool call pending promise resolution’ is not. [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity should be your filter."
+              "answer": "Translate execution into user-relevant states and dependencies rather than raw tool logs, tokens, or stack traces. ‘Waiting for your approval’ is actionable; ‘tool call pending promise resolution’ is not. [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity) should be your filter."
             },
             {
               "question": "What should happen when the agent is blocked?",
-              "answer": "The blocker should become the most visible part of the run, with the reason, required action, and resume path all obvious. Do not leave the task looking active if it cannot proceed. [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit is the governing rule."
+              "answer": "The blocker should become the most visible part of the run, with the reason, required action, and resume path all obvious. Do not leave the task looking active if it cannot proceed. [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) is the governing rule."
             },
             {
               "question": "How do I know the visibility design is working?",
@@ -4847,13 +4929,13 @@
           "type": "checklist",
           "key": "checklist",
           "title": "Getting started checklist",
-          "content": "- Define one async workflow where users currently ask for reassurance or reopen chat to check status.\n- Create a small run-state model with user-relevant labels, following [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.\n- Add one persistent visibility surface outside the transcript, such as an activity row, badge, or task list entry.\n- Trigger push updates only for transitions, blockers, approvals, and completion, following [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).\n- Keep polling as a recovery mechanism, not the main status model.\n- Test interruption scenarios where the user switches tabs, closes the app, or returns hours later.",
+          "content": "- Define one async workflow where users currently ask for reassurance or reopen chat to check status.\n- Create a small run-state model with user-relevant labels, following [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).\n- Add one persistent visibility surface outside the transcript, such as an activity row, badge, or task list entry.\n- Trigger push updates only for transitions, blockers, approvals, and completion, following [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).\n- Keep polling as a recovery mechanism, not the main status model.\n- Test interruption scenarios where the user switches tabs, closes the app, or returns hours later.",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
           "checklistItems": [
             "Define one async workflow where users currently ask for reassurance or reopen chat to check status.",
-            "Create a small run-state model with user-relevant labels, following [P6 – Expose meaningful operational state](/en/principles/expose-meaningful-operational-state-not-internal-complexity), not internal complexity.",
+            "Create a small run-state model with user-relevant labels, following [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity).",
             "Add one persistent visibility surface outside the transcript, such as an activity row, badge, or task list entry.",
             "Trigger push updates only for transitions, blockers, approvals, and completion, following [P3 – Align feedback with the user’s level of attention](/en/principles/align-feedback-with-the-users-level-of-attention).",
             "Keep polling as a recovery mechanism, not the main status model.",
@@ -4864,7 +4946,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "Next steps",
-          "content": "Start with one high-friction async workflow and make its background execution visibly legible before you expand to every agent feature. Teams usually get the fastest gains by naming states clearly, pushing only meaningful updates, and exposing blockers early. [P2 – Ensure that background work remains perceptible and P10 – Optimise for steering](/en/principles/ensure-that-background-work-remains-perceptible), not only initiating should shape the rollout.\n\n- Instrument drop-off points where users re-prompt, abandon, or duplicate delegated work.\n- Add one ambient surface, one glanceable surface, and one inspectable surface for the same run.\n- Review which transitions should be push-based and which can remain passive or pull-based.\n- Validate approval boundaries and blocker handling before increasing autonomy under [P8 – Make hand-offs](/en/principles/make-hand-offs-approvals-and-blockers-explicit), approvals, and blockers explicit.",
+          "content": "Start with one high-friction async workflow and make its background execution visibly legible before you expand to every agent feature. Teams usually get the fastest gains by naming states clearly, pushing only meaningful updates, and exposing blockers early. [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) should shape the rollout.\n\n- Instrument drop-off points where users re-prompt, abandon, or duplicate delegated work.\n- Add one ambient surface, one glanceable surface, and one inspectable surface for the same run.\n- Review which transitions should be push-based and which can remain passive or pull-based.\n- Validate approval boundaries and blocker handling before increasing autonomy under [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -4940,19 +5022,19 @@
           "faqItems": null,
           "tableData": [
             {
-              "Tier": "Tier 1 — Autonomous",
+              "Tier": "Tier 1: Autonomous",
               "Action type": "Replay read-only steps, refresh expired context, or resume from a checkpoint without repeating side effects",
               "Risk level": "Low",
               "Required approval": "Pre-approved at task start"
             },
             {
-              "Tier": "Tier 2 — Guided recovery",
+              "Tier": "Tier 2: Guided recovery",
               "Action type": "Resume with operator-selected input, skip a reversible step, or close a partial completion note",
               "Risk level": "Medium",
               "Required approval": "Operator approval in the run view"
             },
             {
-              "Tier": "Tier 3 — Human decision",
+              "Tier": "Tier 3: Human decision",
               "Action type": "Repeat an external write, alter business rules, discard partial work, or override a blocker",
               "Risk level": "High",
               "Required approval": "Explicit human approval for the specific action"
@@ -4995,6 +5077,9 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "real-world-proof"
+          ],
           "title": "Illustrative scenario",
           "content": "Two anonymised traces show how explicit recovery beats silent reruns.\n\n> Team used a checkpointed finance operations runner. Agent attempted to reconcile 312 invoices and post status updates. System surfaced a blocker after duplicate-write risk was detected on resume from a network timeout. Operator approved replay from the last read-only checkpoint rather than rerunning the batch. The team preserved completed records and avoided double posting.\n>\n> Team used a document triage workflow with durable snapshots. Agent attempted to extract clauses from 1,400 contracts, but a retrieval dependency changed mid-run. System marked earlier outputs as partial completion and escalated because downstream summaries no longer matched the source set. Reviewer resumed with a frozen corpus. The run finished with traceable gaps instead of silent corruption.\n\nThese traces demonstrate [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).",
           "faqItems": null,
@@ -5106,7 +5191,7 @@
           "type": "standard",
           "key": "why-standard-fails",
           "title": "Why the standard approach fails",
-          "content": "The standard pattern is simple chat correction: the user says \"actually, do this instead,\" and the system either overwrites the run or starts again from scratch. That fails because the interface has no durable model of state, reuse, or approval boundaries, violating [P5 – Replace implied magic with clear mental models](/en/principles/replace-implied-magic-with-clear-mental-models) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- Failure mode: restart drift — the new run drops valid evidence and produces a different answer for avoidable reasons.\n- Failure mode: hidden branch loss — prior work disappears, so users cannot tell what was reused or discarded; [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n- Failure mode: silent risk escalation — a small correction accidentally enables new tools, data access, or external actions; [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n- Failure mode: invisible background churn — the agent keeps working, but the user cannot tell whether it is paused, redirecting, or blocked; [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).",
+          "content": "The standard pattern is simple chat correction: the user says \"actually, do this instead,\" and the system either overwrites the run or starts again from scratch. That fails because the interface has no durable model of state, reuse, or approval boundaries, violating [P5 – Replace implied magic with clear mental models](/en/principles/replace-implied-magic-with-clear-mental-models) and [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n\n- Failure mode: restart drift. The new run drops valid evidence and produces a different answer for avoidable reasons.\n- Failure mode: hidden branch loss. Prior work disappears, so users cannot tell what was reused or discarded; [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n- Failure mode: silent risk escalation. A small correction accidentally enables new tools, data access, or external actions; [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit).\n- Failure mode: invisible background churn. The agent keeps working, but the user cannot tell whether it is paused, redirecting, or blocked; [P2 – Ensure that background work remains perceptible](/en/principles/ensure-that-background-work-remains-perceptible).",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
@@ -5140,19 +5225,19 @@
           "faqItems": null,
           "tableData": [
             {
-              "Tier": "Tier 1 — Autonomous",
+              "Tier": "Tier 1: Autonomous",
               "Action type": "Reversible steering such as narrowing scope, reordering pending steps, or extending search within approved boundaries",
               "Risk level": "Low",
               "Required approval": "Pre-approved at task start"
             },
             {
-              "Tier": "Tier 2 — Confirmed steering",
+              "Tier": "Tier 2: Confirmed steering",
               "Action type": "Changes to goals, success criteria, or source priorities that alter the run but stay inside policy limits",
               "Risk level": "Medium",
               "Required approval": "Single user confirmation"
             },
             {
-              "Tier": "Tier 3 — Approval-gated intervention",
+              "Tier": "Tier 3: Approval-gated intervention",
               "Action type": "External actions, destructive changes, policy exceptions, or deletion of prior branches and evidence",
               "Risk level": "High",
               "Required approval": "Named approver before execution"
@@ -5195,6 +5280,9 @@
         {
           "type": "proof",
           "key": "scenario",
+          "legacyAnchors": [
+            "real-world-proof"
+          ],
           "title": "Illustrative scenario",
           "content": "Two anonymised traces show why mid-task steering needs visible state and preserved context.\n\n> A research team used a persistent run board for literature synthesis. An agent had already collected 42 sources when a reviewer narrowed the question to EU regulation only. The system preserved prior evidence, labeled non-EU findings as reusable but out of scope, and resumed from the last checkpoint. Review time dropped because no search had to be repeated.\n\n> A design team used bounded component tasks for analytics prototyping. Mid-build, a human changed the success metric from novelty to accessibility. The agent paused, surfaced which modules would change, requested approval before deleting one branch, and kept test results from unaffected components. The team corrected direction in one run instead of reconstructing the whole brief.\n\nThese outcomes depend on [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).",
           "faqItems": null,

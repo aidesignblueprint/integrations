@@ -177,12 +177,7 @@ Lesson: cert verifies what would actually happen if your submitted payload was t
 
 ### Score Variance: single runs are point estimates
 
-Validate scores at `reasoning_effort=high` have an observed empirical variance band of **~20-67 pts on byte-identical input**. Two runs against the same code, same deterministic seed, same `envelope_hash` can produce materially different scores AND different top-blocker rankings, because OpenAI's reasoning models are not strictly deterministic even with the seed parameter pinned.
-
-Empirical evidence (public run-IDs, independently verifiable):
-
-- PR #157 iter1 (33/F) vs iter2 (100/A) on byte-identical baseline-race primitives: **+67 spread**
-- `invoice-payment-manager` run #158 (38/F) vs #159 (74/C): **+36 spread**
+A validate score at `reasoning_effort=high` is a point estimate, not a fixed measurement. Two runs against the same code, same deterministic seed, same `envelope_hash` can produce materially different scores AND different top-blocker rankings, because OpenAI's reasoning models are not strictly deterministic even with the seed parameter pinned. On byte-identical input, observed runs have landed in different grade bands.
 
 Every response carries `reproducibility_mode='best_effort'`: the platform's honest disclosure of this property.
 
@@ -204,7 +199,7 @@ validate (round 1) → fix → validate (round 2, anchored to round 1) → fix �
 
 The consensus consolidated row IS persisted (lifecycle_status=completed) and becomes a valid prior anchor for the next single-shot validate on the same repository: the chain auto-resumes after consensus.
 
-See the `architect-validation-orchestration` skill in the agent-asset pack for the full walkthrough including the empirical 7/F → 74/C arc that surfaced this discipline.
+See the `architect-validation-orchestration` skill in the agent-asset pack for the full walkthrough, including the empirical arc that surfaced this discipline.
 
 ### `design.validate`: the surface mirror
 
