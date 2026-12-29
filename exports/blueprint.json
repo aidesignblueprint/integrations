@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T13:28:03Z",
-  "source_commit": "71861b94210dca75076338a5007f761b42a04bc2",
-  "content_version": "71861b94210d",
+  "generated_at": "2026-12-29T16:44:27Z",
+  "source_commit": "4b72f08852b440286e936adf272f292638a1d6d4",
+  "content_version": "4b72f08852b4",
   "title": "AI Design Principle Blueprint",
   "purpose": "This document defines the core design principles for AI-enabled products and services in which the system does more than respond to user inputs. It interprets intent, performs actions, coordinates processes, and completes work on the user’s behalf.\n\nConventional digital experiences were designed around direct interaction. In that model, the user remains the primary operator throughout the journey, progressing step by step through a sequence of actions.\n\nAI systems, particularly agentic systems, introduce a materially different model. In these environments, the user is no longer solely the operator of the interface. Instead, the user increasingly assumes the role of supervisor, director, or decision-maker, while the system undertakes execution.\n\nThis blueprint establishes the design principles required to support that transition responsibly and coherently.",
   "strategic_premise": "Traditional interaction design rests on several assumptions:\n\n* the user is continuously present\n* the user performs each material step directly\n* the user requires visibility of each stage of the process\n* the interface is the principal site of value creation\n\nThese assumptions weaken when AI systems are capable of acting independently, operating asynchronously, and coordinating work across tools, data sources, or multiple agents.\n\nIn an agentic context, the product experience is no longer defined solely by the visible interface. It is defined by the relationship between:\n\n* user intent\n* delegated authority\n* system execution\n* visibility and accountability\n* human intervention when required\n* review and acceptance of outcomes\n\nThe central design question therefore changes.\n\nIt is no longer only: **How does the user complete the task?**\n\nIt becomes: **How does the user delegate the task safely, remain appropriately informed, and intervene only when necessary?**",
@@ -3684,7 +3684,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "What are the next steps for AI agent security design?",
-          "content": "Build from [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency) and [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\n> **Basic** → Complete Foundations\n> **Pro** → Validate in Pro\n> **Teams** → Install Context Package",
+          "content": "Build from [P4 – Apply progressive disclosure to system agency](/en/principles/apply-progressive-disclosure-to-system-agency) and [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).",
           "faqItems": null,
           "tableData": null
         }
@@ -3867,7 +3867,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "10. What are the next steps for observable AI agent evaluation?",
-          "content": "Use [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity) to choose your next move.\n\n> **Basic** → Complete Foundations\n> **Pro** → Validate in Pro\n> **Teams** → Install Context Package",
+          "content": "Use [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P6 – Expose meaningful operational state, not internal complexity](/en/principles/expose-meaningful-operational-state-not-internal-complexity) to choose your next move.",
           "faqItems": null,
           "tableData": null
         }
@@ -3903,7 +3903,7 @@
           "type": "standard",
           "key": "blueprint-approach",
           "title": "How Blueprint replaces ad hoc human-in-the-loop governance",
-          "content": "This implements [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit), [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating), and [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\nThe mental model shift is simple: stop treating governance as “ask a person when things feel risky,” and start designing it as an authority map. Under [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation), the user delegates intent, constraints, and acceptable action classes. Under [P8], every blocker has a visible reason and owner. Under [P7], every approval, override, and result can be inspected later.\n\nThe result is a control plane rather than a vague backstop: the agent can proceed autonomously where policy is pre-approved, pause where judgment is required, and stop where authority or evidence is missing.",
+          "content": "This implements [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit), [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating), and [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability).\n\nThe mental model shift is simple: stop treating governance as “ask a person when things feel risky,” and start designing it as an authority map. Under [P1 – Design for delegation rather than direct manipulation](/en/principles/design-for-delegation-rather-than-direct-manipulation), the user delegates intent, constraints, and acceptable action classes. Under [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit), every blocker has a visible reason and owner. Under [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability), every approval, override, and result can be inspected later.\n\nThe result is a control plane rather than a vague backstop: the agent can proceed autonomously where policy is pre-approved, pause where judgment is required, and stop where authority or evidence is missing.",
           "faqItems": null,
           "tableData": null
         },
@@ -4023,7 +4023,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "What next steps move your governance architecture forward?",
-          "content": "Use [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) as your next review anchors.\n\n> **Basic** → Complete Foundations\n> **Pro** → Validate in Pro\n> **Teams** → Install Context Package",
+          "content": "Use [P8 – Make hand-offs, approvals, and blockers explicit](/en/principles/make-hand-offs-approvals-and-blockers-explicit) and [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating) as your next review anchors.",
           "faqItems": null,
           "tableData": null
         }
@@ -4180,7 +4180,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "Next steps for WebMCP transaction design",
-          "content": "If you are formalising approval-bound action surfaces, continue with [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).\n\n> **Basic** → Complete Foundations\n> **Pro** → Validate in Pro\n> **Teams** → Install Context Package",
+          "content": "If you are formalising approval-bound action surfaces, continue with [P7 – Establish trust through inspectability](/en/principles/establish-trust-through-inspectability) and [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation).",
           "faqItems": null,
           "tableData": null
         }
@@ -4742,7 +4742,7 @@
           "type": "standard",
           "key": "next-steps",
           "title": "Next steps for agent review operations",
-          "content": "Start with one high-volume review queue where agent output already creates hidden approval debt. Once your team can route comments into bounded changes with explicit SLAs, you can reuse the same model across functions without centralising every decision. [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation); [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n- Align reviewers on states, tiers, and evidence requirements before you automate more output.\n- Validate your escalation design in Pro, then roll the policy pack into shared team context for wider adoption.\n- Expand from one queue to a cross-team operating model only after you can measure SLA performance, blocker rate, and rework volume.",
+          "content": "Start with one high-volume review queue where agent output already creates hidden approval debt. Once your team can route comments into bounded changes with explicit SLAs, you can reuse the same model across functions without centralising every decision. [P9 – Represent delegated work as a system, not merely as a conversation](/en/principles/represent-delegated-work-as-a-system-not-merely-as-a-conversation); [P10 – Optimise for steering, not only initiating](/en/principles/optimise-for-steering-not-only-initiating).\n\n- Align reviewers on states, tiers, and evidence requirements before you automate more output.\n- Validate your escalation design, then share the policy pack across the team for wider adoption.\n- Expand from one queue to a cross-team operating model only after you can measure SLA performance, blocker rate, and rework volume.",
           "faqItems": null,
           "tableData": null,
           "proofItems": null,
