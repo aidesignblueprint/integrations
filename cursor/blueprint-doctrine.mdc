@@ -1,8 +1,8 @@
 ---
 description: Use when designing, reviewing, or implementing agentic AI workflows, tool use, approvals, orchestration, background work, trust surfaces, MCP integrations, or human-in-the-loop systems.
 alwaysApply: false
-source_commit: 4b72f08852b440286e936adf272f292638a1d6d4
-content_version: 4b72f08852b4
+source_commit: 0ea0c92f9855b071caf26ab3c4a9b30d7df4e21c
+content_version: 0ea0c92f9855
 ---
 
 # AI Design Blueprint

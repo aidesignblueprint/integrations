@@ -4,7 +4,7 @@
 
 Agentic design patterns are the highest-value entries in the retrieval surface. Each is runnable and carries a doctrine binding saying which principles the shape expresses in code (`structural`), which its textbook form breaks by default along with the fix (`default_gap`), and which your implementation decides (`depends`). Reach for a pattern before a generic example: a flat principle list cannot distinguish code that EXPRESSES a principle from code that VIOLATES it, and those are opposite claims. Retrieve with examples.search(pattern_family=...) or filter results to entry_kind 'pattern'. Families: tools-actions, reasoning-reflection, retrieval, memory, sampling-search, multi-agent, safety-routing, specialty.
 
-Generated at: 2026-12-29T16:44:27Z. Source commit: 4b72f08852b440286e936adf272f292638a1d6d4. Content version: 4b72f08852b4.
+Generated at: 2027-01-02T11:34:42Z. Source commit: 0ea0c92f9855b071caf26ab3c4a9b30d7df4e21c. Content version: 0ea0c92f9855.
 
 Enterprise trust & security. AI Design Blueprint is designed for enterprise and proprietary codebases:
 
